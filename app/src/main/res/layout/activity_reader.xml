@@ -30,22 +30,21 @@
             android:visibility="gone" />
 
         <TextView
-            android:id="@+id/empty"
+            android:id="@+id/message"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="24dp"
-            android:text="@string/empty_message"
             android:textColor="#FFFFFFFF"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:visibility="gone" />
 
         <ProgressBar
             android:id="@+id/progress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:visibility="gone" />
+            android:layout_gravity="center" />
 
         <TextView
             android:id="@+id/page_indicator"
@@ -59,13 +58,4 @@
             android:textColor="#FFFFFFFF"
             android:visibility="gone" />
     </FrameLayout>
-
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fab_open"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
-        android:text="@string/open_pdf"
-        app:icon="@drawable/ic_folder_open" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
