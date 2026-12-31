@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">PDF Viewer</string>
+    <string name="open_pdf">Open PDF</string>
+    <string name="go_to_page">Go to page</string>
+    <string name="empty_message">No document open.\nTap the button below to pick a PDF.</string>
+    <string name="page_indicator">%1$d / %2$d</string>
+    <string name="page_number_hint">Page (1–%1$d)</string>
+    <string name="go">Go</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_protected">This PDF is password-protected and can\'t be opened.</string>
+    <string name="error_open">Couldn\'t open this file: %1$s</string>
+    <string name="invalid_page">Enter a number from 1 to %1$d</string>
+</resources>
