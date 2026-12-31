@@ -1,0 +1,5 @@
+<resources>
+    <color name="brand">#EF9A9A</color>
+    <color name="viewer_background">#FF0E0E0E</color>
+    <color name="cover_placeholder">#FF2C2C2C</color>
+</resources>

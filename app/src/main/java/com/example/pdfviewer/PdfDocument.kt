@@ -76,7 +76,7 @@ class PdfDocument private constructor(
             uri: Uri,
             dispatcher: CoroutineDispatcher,
         ): PdfDocument = withContext(dispatcher) {
-            val title = queryDisplayName(context, uri) ?: uri.lastPathSegment ?: "PDF"
+            val title = displayName(context, uri) ?: uri.lastPathSegment ?: "PDF"
 
             val direct = runCatching { context.contentResolver.openFileDescriptor(uri, "r") }.getOrNull()
             if (direct != null) {
@@ -118,15 +118,20 @@ class PdfDocument private constructor(
         }
 
         private fun copyToCache(context: Context, uri: Uri): ParcelFileDescriptor {
-            val file = File(context.cacheDir, "opened.pdf")
-            context.contentResolver.openInputStream(uri).use { input ->
-                input ?: throw IOException("Can't read $uri")
-                file.outputStream().use { input.copyTo(it) }
+            val file = File.createTempFile("open", ".pdf", context.cacheDir)
+            try {
+                context.contentResolver.openInputStream(uri).use { input ->
+                    input ?: throw IOException("Can't read $uri")
+                    file.outputStream().use { input.copyTo(it) }
+                }
+                return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+            } finally {
+                // The open descriptor keeps the data readable; the name is no longer needed.
+                file.delete()
             }
-            return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
         }
 
-        private fun queryDisplayName(context: Context, uri: Uri): String? = try {
+        fun displayName(context: Context, uri: Uri): String? = try {
             context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
                 ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
         } catch (e: Exception) {

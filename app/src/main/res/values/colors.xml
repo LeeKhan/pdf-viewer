@@ -1,5 +1,7 @@
 <resources>
     <color name="brand">#C62828</color>
     <color name="page_background">#FFFFFFFF</color>
-    <color name="viewer_background">#FF424242</color>
+    <color name="page_background_dark">#FF1E1E1E</color>
+    <color name="viewer_background">#FF5F5F5F</color>
+    <color name="cover_placeholder">#FFE0E0E0</color>
 </resources>
